@@ -1,7 +1,7 @@
 const http = require("http");
 
 function greet() {
-  return "Hello from Node ";
+  return "Hello from Node CI/CD";
 }
 
 // Start the web server only when run with "node server.js",
