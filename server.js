@@ -9,7 +9,7 @@ function greet() {
 if (require.main === module) {
   http.createServer((req, res) => {
     res.end(greet() + "\n");
-  }).listen(3000, () => console.log("Running on port 3000"));
+  }).listen(5000, () => console.log("Running on port 5000"));
 }
 
 module.exports = { greet };
