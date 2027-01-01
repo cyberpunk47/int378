@@ -3,18 +3,18 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'docker build -t node-cicd .'
+                bat 'docker build -t node-cicd .'
             }
         }
         stage('Test') {
             steps {
-                sh 'docker run --rm node-cicd npm test'
+                bat 'docker run --rm node-cicd npm test'
             }
         }
         stage('Deploy') {
             steps {
-                sh 'docker rm -f node-cicd || true'
-                sh 'docker run -d --name node-cicd -p 3000:3000 node-cicd'
+                bat 'docker rm -f node-cicd || exit 0'
+                bat 'docker run -d --name node-cicd -p 3000:3000 node-cicd'
             }
         }
     }
