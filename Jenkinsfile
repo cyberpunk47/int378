@@ -14,7 +14,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 bat 'docker rm -f node-cicd || exit 0'
-                bat 'docker run -d --name node-cicd -p 3000:3000 node-cicd'
+                bat 'docker run -d --name node-cicd -p 5000:5000 node-cicd'
             }
         }
     }
